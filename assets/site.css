@@ -155,7 +155,7 @@ html:not(.js) .stamp { opacity: .95; }
 
 /* Sections, glass and the light that follows the pointer */
 .section { position: relative; padding: clamp(80px, 9vw, 132px) var(--gutter); content-visibility: auto; contain-intrinsic-size: auto 1100px; }
-#experience { contain-intrinsic-size: auto 2000px; }
+#experience { contain-intrinsic-size: auto 2250px; }
 #trilaya { contain-intrinsic-size: auto 5600px; }
 .wrap { max-width: 1240px; margin: 0 auto; }
 .section-head { display: grid; gap: 10px; margin-bottom: 36px; }
@@ -168,13 +168,9 @@ html:not(.js) .stamp { opacity: .95; }
 .spot:hover::before, .spot:hover::after { opacity: 1; }
 
 /* Experience */
-.job { padding: 26px 28px; margin-bottom: 18px; }
-.job-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 24px; }
-.job-head h3 { font-size: clamp(22px, 2.2vw, 26px); }
-.job-role { margin-top: 4px; color: var(--cyan); font-weight: 600; }
-.job-when { color: var(--muted); font-size: 15px; }
 .job-context { margin-top: 12px; }
 .bento { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.bento--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .tile { display: grid; align-content: start; gap: 10px; padding: 24px 24px 26px; overflow: hidden; }
 .big { padding-bottom: .06em; color: transparent; background: var(--grad); -webkit-background-clip: text; background-clip: text; font: 700 clamp(40px, 4.3vw, 58px)/1.02 var(--display); letter-spacing: -0.035em; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .big small { font-size: .46em; letter-spacing: -0.01em; -webkit-text-fill-color: var(--muted); color: var(--muted); }
@@ -184,11 +180,25 @@ html:not(.js) .stamp { opacity: .95; }
 .timeline { position: relative; display: grid; gap: clamp(36px, 4vw, 52px); margin: 0; padding: 0 0 0 40px; list-style: none; }
 .timeline::before { content: ""; position: absolute; left: 11px; top: 30px; bottom: 30px; width: 2px; border-radius: 2px; background: linear-gradient(180deg, var(--cyan), var(--violet) 70%, rgb(167 139 250 / 0%)); opacity: .55; }
 .role { position: relative; display: grid; gap: 18px; }
-.role::before { content: ""; position: absolute; left: -40px; top: 30px; width: 24px; height: 24px; border-radius: 50%; background: radial-gradient(circle, var(--cyan) 28%, rgb(46 230 255 / 16%) 32%); box-shadow: 0 0 18px rgb(46 230 255 / 55%); }
-.role .job { margin-bottom: 0; }
-.job .job-stack, .job .job-ticks { margin-top: 16px; }
-.role-more { padding: 24px 26px; }
-.role-more h4 { margin-bottom: 14px; font-size: 18px; }
+/* Each company is one card in its own colour: badge, name, role, dates and place, then its work */
+.role--neenopal { --co: var(--cyan); --co-2: var(--blue); --co-glow: rgb(46 230 255 / 55%); }
+.role--tp { --co: var(--violet); --co-2: #f472b6; --co-glow: rgb(167 139 250 / 55%); }
+.role::before { content: ""; position: absolute; left: -40px; top: 40px; width: 24px; height: 24px; border-radius: 50%; background: radial-gradient(circle, var(--co) 28%, color-mix(in srgb, var(--co) 16%, transparent) 32%); box-shadow: 0 0 18px var(--co-glow); }
+.company { display: grid; gap: 22px; padding: clamp(22px, 2.6vw, 32px); }
+.company::before { content: ""; position: absolute; left: 28px; right: 28px; top: -1px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--co), var(--co-2), transparent); }
+.company-head { display: flex; align-items: center; gap: 16px; }
+.company-logo { flex: none; width: 54px; height: 54px; padding: 1.5px; border-radius: 15px; background: linear-gradient(135deg, var(--co), var(--co-2)); box-shadow: 0 0 22px -6px var(--co-glow); }
+.company-logo img { display: block; width: 100%; height: 100%; padding: 6px; border-radius: 13.5px; background: #fff; object-fit: contain; }
+.company-id h3 { font-size: clamp(22px, 2.3vw, 28px); }
+.company-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 0; margin-top: 4px; color: var(--muted); font-size: 15px; }
+.company-meta span + span::before { content: "\00B7"; margin: 0 10px; color: var(--muted); }
+.company-meta span { white-space: nowrap; }
+.company-role { color: var(--co); font-weight: 600; }
+.company-intro .job-stack { margin-top: 14px; }
+.company .tile { background: rgb(255 255 255 / 2.5%); box-shadow: none; }
+.company-more h4 { margin-bottom: 12px; font-size: 18px; }
+.role--tp .big { background-image: linear-gradient(100deg, var(--co), var(--co-2)); }
+.role--tp .ticks li::before { background: radial-gradient(circle, var(--co) 32%, color-mix(in srgb, var(--co) 14%, transparent) 36%); box-shadow: 0 0 12px var(--co-glow); }
 .ticks { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
 .ticks li { position: relative; padding-left: 26px; font-size: 15.5px; }
 .ticks li::before { content: ""; position: absolute; left: 0; top: .5em; width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle, var(--cyan) 32%, rgb(46 230 255 / 14%) 36%); box-shadow: 0 0 12px rgb(46 230 255 / 45%); }
@@ -360,7 +370,12 @@ html.js .reveal.in { opacity: 1; transform: none; }
   .tile, .card { padding: 22px; }
   .timeline { padding-left: 26px; }
   .timeline::before { left: 6px; }
-  .role::before { left: -26px; top: 32px; width: 14px; height: 14px; }
+  .role::before { left: -26px; top: 36px; width: 14px; height: 14px; }
+  .company-head { align-items: flex-start; }
+  .company-meta { flex-direction: column; }
+  .company-meta span + span::before { content: none; }
+  .company-logo { width: 46px; height: 46px; border-radius: 13px; }
+  .company-logo img { padding: 5px; border-radius: 11.5px; }
   .big { font-size: clamp(38px, 11vw, 52px); }
 }
 
