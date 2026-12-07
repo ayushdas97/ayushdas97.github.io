@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayush Das Portfolio</title>
+<meta name="description" content="Ayush Das, data engineer on AWS, Azure and GCP (Snowflake, dbt, PySpark, BigQuery) who founded and built Trilaya, a restaurant point-of-sale and analytics platform, as a side project.">
+<meta name="author" content="Ayush Das">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#05070d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ayush Das, Data Engineer">
+<meta property="og:description" content="Data pipelines that reconcile to the row, and Trilaya: a restaurant POS I founded and built as a side project.">
+<meta property="og:url" content="https://ayushdas97.github.io/">
+<meta property="og:image" content="https://ayushdas97.github.io/assets/og.png">
+<link rel="canonical" href="https://ayushdas97.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>
+  /* Hide what will animate in, but never for long: if the script fails, everything shows.
+     And fetch the name's font first - over http(s) only, where a preload is allowed. */
+  (function () {
+    var doc = document.documentElement;
+    doc.classList.add("js");
+    setTimeout(function () { if (!doc.classList.contains("ready")) doc.classList.remove("js"); }, 2500);
+    if (/^https?:$/.test(location.protocol)) {
+      ["assets/fonts/space-grotesk-latin-var.woff2"].forEach(function (href) {
+        var link = document.createElement("link");
+        link.rel = "preload"; link.as = "font"; link.type = "font/woff2"; link.crossOrigin = "anonymous"; link.href = href;
+        document.head.appendChild(link);
+      });
+    }
+  })();
+</script>
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Ayush Das","jobTitle":"Data Engineer",
+ "address":{"@type":"PostalAddress","addressLocality":"Noida","addressCountry":"IN"},
+ "telephone":"+91-9953838020",
+ "sameAs":["https://www.linkedin.com/in/ayush-das-dev","https://github.com/ayushdas97"],
+ "knowsAbout":["Data engineering","ELT","Analytics engineering","Snowflake","dbt","AWS","Azure","Google Cloud","BigQuery","PySpark","Python","SQL","Tableau","Power BI","Django"]}
+</script>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"><i class="aurora a1"></i><i class="aurora a2"></i><i class="aurora a3"></i><i class="gridlines"></i><i class="grain"></i></div>
+<div class="progress" aria-hidden="true"><span></span></div>
+<div class="cursor-light" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav-wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="mark" href="#top" aria-label="Ayush Das, home"><span>AD</span></a>
+    <div class="nav-links">
+      <a href="#experience">Experience</a>
+      <a href="#trilaya">Trilaya</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+      <a class="btn btn-glow small pdf-link" href="assets/Ayush-Das-Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero" id="top" aria-label="Introduction">
+  <div class="hero-inner">
+    <canvas id="flow" aria-hidden="true"></canvas>
+    <div class="hero-copy">
+      <p class="chip"><span class="dot"></span>Data Engineer on AWS, Azure and GCP</p>
+      <h1 class="name">Ayush Das</h1>
+      <p class="typer"><span class="sr-only">I build pipelines that reconcile to the row, data platforms on AWS, Azure and GCP, ELT with Snowflake, dbt and PySpark, and Trilaya, a restaurant POS, as a side project.</span><span aria-hidden="true">I build <span class="typed" data-words='["pipelines that reconcile to the row","data platforms on AWS, Azure and GCP","ELT with Snowflake, dbt and PySpark","Trilaya, a restaurant POS, on the side"]'>pipelines that reconcile to the row</span><span class="caret"></span></span></p>
+      <p class="lead">Shopify, NetSuite and GA4 into Snowflake, BigQuery and Postgres, for global clients. As a side project I founded and built <a href="#trilaya">Trilaya</a>, a point-of-sale and analytics platform for Indian restaurants: 325 commits in seven weeks, pairing with an AI coding agent.</p>
+      <div class="ctas">
+        <a class="btn btn-glow" href="#trilaya">See Trilaya <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost pdf-link" href="assets/Ayush-Das-Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/ayush-das-dev" rel="noopener">LinkedIn</a>
+        <a class="btn btn-ghost" href="https://github.com/ayushdas97" rel="noopener">GitHub</a>
+      </div>
+      <dl class="facts">
+        <div><dt>Now</dt><dd>Data Engineer, NeenOpal Intelligent Solutions</dd></div>
+        <div><dt>Side project</dt><dd>Trilaya, founded and built end to end</dd></div>
+        <div><dt>Studying</dt><dd>MS in Machine Learning, Liverpool John Moores</dd></div>
+        <div><dt>Based in</dt><dd>Noida, India</dd></div>
+      </dl>
+    </div>
+
+    <div class="hero-visual" data-pause>
+      <div class="float">
+        <figure class="holo tilt" aria-label="My career as a bill, every figure from my work">
+          <div class="scan" aria-hidden="true"></div>
+          <p class="r-head"><b>AYUSH DAS</b><span>Data Engineer, Noida</span></p>
+          <div class="r-meta"><span>Bill AD-2026</span><span>Dec 2026</span><span>Cashier: Ayush</span><span>Steward: Claude Code</span></div>
+          <div class="r-rule"></div>
+          <div class="r-row r-th"><span>Item</span><span>Qty</span></div>
+          <div class="r-row"><span>Shopify history backfilled</span><span>11 yrs</span></div>
+          <div class="r-row"><span>Rows loaded to Snowflake</span><span>100M+</span></div>
+          <div class="r-row"><span>Rows compared, one parallel run</span><span>536M</span></div>
+          <div class="r-row"><span>Deleted txns matched</span><span>20,858/20,858</span></div>
+          <div class="r-row"><span>Mis-credited sales caught</span><span>$3.5M</span></div>
+          <div class="r-row"><span>Glue jobs consolidated</span><span>8 → 1</span></div>
+          <div class="r-rule"></div>
+          <div class="r-row r-strong"><span>Trilaya POS, founded &amp; built</span><span>1</span></div>
+          <div class="r-row r-sub"><span>Automated tests</span><span>4,865</span></div>
+          <div class="r-row r-sub"><span>Data models</span><span>47</span></div>
+          <div class="r-row r-sub"><span>Commits in seven weeks</span><span>325</span></div>
+          <div class="r-rule r-double"></div>
+          <div class="r-row r-total"><span>Status</span><span>Reconciled ✓</span></div>
+          <div class="r-rule r-double"></div>
+          <p class="r-foot">Thank you for reading. Come back hungry!</p>
+          <p class="r-credit"><img src="assets/trilaya-mark.svg" alt="" width="16" height="16">Powered by Trilaya</p>
+        </figure>
+        <span class="stamp" aria-hidden="true">Reconciled</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-label="Tools I work with" data-pause>
+    <ul class="track">
+      <li>Snowflake</li><li>dbt</li><li>AWS Glue</li><li>Lambda</li><li>S3</li><li>Athena</li><li>Redshift</li><li>BigQuery</li><li>Azure Synapse</li><li>ADLS Gen2</li><li>PySpark</li><li>Spark SQL</li><li>Python</li><li>SQL</li><li>Tableau</li><li>Power BI</li><li>Django</li><li>HTMX</li><li>pytest</li><li>Playwright</li><li>Claude Code</li>
+    </ul>
+    <ul class="track" aria-hidden="true">
+      <li>Snowflake</li><li>dbt</li><li>AWS Glue</li><li>Lambda</li><li>S3</li><li>Athena</li><li>Redshift</li><li>BigQuery</li><li>Azure Synapse</li><li>ADLS Gen2</li><li>PySpark</li><li>Spark SQL</li><li>Python</li><li>SQL</li><li>Tableau</li><li>Power BI</li><li>Django</li><li>HTMX</li><li>pytest</li><li>Playwright</li><li>Claude Code</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="experience" aria-labelledby="exp-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2 id="exp-title">Experience</h2>
+      <p>Pipelines that load, match and prove every row.</p>
+    </div>
+
+    <article class="job glass reveal">
+      <header class="job-head">
+        <div>
+          <h3>NeenOpal Intelligent Solutions</h3>
+          <p class="job-role">Data Engineer</p>
+        </div>
+        <p class="job-when">Feb 2025 – present, remote</p>
+      </header>
+      <p class="job-context">For a US fashion e-commerce brand: replacing Fivetran and dbt Cloud on Snowflake, projected to cut the monthly tooling bill by about 80%.</p>
+    </article>
+
+    <div class="bento">
+      <article class="tile glass spot reveal" style="--d:0">
+        <p class="big"><span data-count="100" data-suffix="M+">100M+</span></p>
+        <h4>Rows into Snowflake</h4>
+        <p>A Shopify → S3 → Snowflake ELT pipeline on AWS Glue with GraphQL Bulk Operations: 11 years and 14 tables backfilled, loading twice a day in Fivetran's exact schema so the dbt models run unchanged.</p>
+      </article>
+      <article class="tile glass spot reveal" style="--d:1">
+        <p class="big"><span data-count="536" data-suffix="M">536M</span></p>
+        <h4>Rows reconciled</h4>
+        <p>A Python parallel-run framework comparing 9 dbt models between the legacy and new builds, with every difference in 5 Tableau reports traced to its root cause before cutover.</p>
+      </article>
+      <article class="tile glass spot reveal" style="--d:2">
+        <p class="big"><span data-count="20858">20,858</span><small> / 20,858</small></p>
+        <h4>Deletes matched</h4>
+        <p>Delete capture for incremental loads through weekly ID sweeps and NetSuite's transaction audit log, matching Fivetran on every deleted transaction.</p>
+      </article>
+      <article class="tile glass spot reveal" style="--d:0">
+        <p class="big"><span data-count="3.5" data-decimals="1" data-prefix="$" data-suffix="M">$3.5M</span></p>
+        <h4>Mis-credited sales caught</h4>
+        <p>A SKU-matching bug that credited $3.5M of sales to a test product, found and fixed while moving a 93-model dbt project to dbt Projects on Snowflake.</p>
+      </article>
+      <article class="tile glass spot reveal" style="--d:1">
+        <p class="big"><span data-count="100" data-suffix="%">100%</span></p>
+        <h4>Match on 76K events</h4>
+        <p>A webhook-driven returns feed (API Gateway → Lambda → S3 → Snowflake Task) matching Fivetran exactly, with a gap-free 5M-event history backfill.</p>
+      </article>
+      <article class="tile glass spot reveal" style="--d:2">
+        <p class="big">8 → <span data-count="1" data-from="8">1</span></p>
+        <h4>Jobs consolidated</h4>
+        <p>Eight Glue jobs and nine scheduled Snowflake tasks folded into one parameterised Glue job, plus a weekly QC job of 46 checks on counts, keys and referential integrity.</p>
+      </article>
+    </div>
+
+    <div class="more-work">
+      <article class="glass reveal">
+        <h3>Other client engagements at NeenOpal</h3>
+        <ul class="ticks">
+          <li>Multi-cloud medallion pipelines on AWS Glue, Azure Synapse and BigQuery for 5+ enterprise clients, cutting data latency 30–40%.</li>
+          <li>Core developer of a GA4 plug-and-play analytics product (GA4 → BigQuery → Glue → PostgreSQL), provisioned per client with CloudFormation: onboarding from weeks to under 24 hours.</li>
+          <li>Pricing-guidance automation for a Fortune 500 healthcare client in PySpark, speeding pricing decisions 15–20%; an NLP transaction-categorisation model for a fintech client; an Amazon Q generative-AI proof of concept for a leading retailer.</li>
+        </ul>
+      </article>
+      <article class="glass reveal" style="--d:1">
+        <header class="job-head">
+          <div>
+            <h3>Teleperformance</h3>
+            <p class="job-role">Data Engineer</p>
+          </div>
+          <p class="job-when">Jun 2024 – Dec 2024, Gurugram</p>
+        </header>
+        <ul class="ticks">
+          <li><b class="hl">45% faster</b> processing from T-SQL stored procedures and Spark jobs tuned through query plans, partition pruning and predicate pushdown.</li>
+          <li>ETL with Azure Synapse Pipelines and PySpark from SFTP, SharePoint and REST APIs into an ADLS Gen2 lake, with automated schema validation, plus Power BI dashboards for operational KPIs.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section trilaya" id="trilaya" aria-labelledby="trilaya-title">
+  <div class="wrap">
+    <div class="tri-head reveal">
+      <p class="tri-name"><img src="assets/trilaya-mark.svg" alt="" width="44" height="44">Trilaya<span class="tri-tag">Side project I founded</span></p>
+      <h2 id="trilaya-title">The restaurant point of sale I designed and built</h2>
+      <p class="tri-lede">Billing, kitchen and bar screens, stock and recipes, GST and an owner's dashboard for Indian restaurants, bars and canteens, running on the venue's own PC so a dead internet line never stops a sale. I founded Trilaya as a side project and built it end to end, from the data model to the sales brochure: 325 commits in seven weeks, pairing with Claude Code.</p>
+    </div>
+
+    <div class="devices reveal" data-pause>
+      <div class="stage">
+        <div class="laptop">
+          <div class="laptop-screen"><img src="assets/img/dashboard.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Trilaya's owner dashboard: net receipts, covers, spend per head and gross profit, sales by hour and how guests paid"></div>
+          <div class="laptop-base" aria-hidden="true"></div>
+        </div>
+        <div class="phone">
+          <div class="phone-screen"><img src="assets/img/phone-till.webp" width="640" height="1385" loading="lazy" decoding="async" alt="Trilaya's till on a waiter's phone: the menu by section with a search box"></div>
+        </div>
+      </div>
+    </div>
+
+    <ul class="stats" aria-label="Trilaya in numbers">
+      <li class="glass spot reveal" style="--d:0"><b><span data-count="7" data-suffix=" weeks">7 weeks</span></b><span>from an empty repository to the product on these screens</span></li>
+      <li class="glass spot reveal" style="--d:1"><b><span data-count="4865">4,865</span></b><span>automated tests passing, plus browser suites in three engines</span></li>
+      <li class="glass spot reveal" style="--d:2"><b><span data-count="47">47</span></b><span>data models across 20 Django apps and 99 migrations</span></li>
+      <li class="glass spot reveal" style="--d:3"><b><span data-count="0" data-from="17">0</span></b><span>orders lost at 1,000 orders a minute, down from 17</span></li>
+    </ul>
+
+    <h3 class="sub-title reveal">A tour of the product</h3>
+    <div class="tour reveal">
+      <div class="tour-tabs" role="tablist" aria-label="Parts of Trilaya">
+        <span class="tab-ink" aria-hidden="true"></span>
+        <button role="tab" id="t-owner" aria-controls="p-owner" aria-selected="true">Owner's dashboard</button>
+        <button role="tab" id="t-floor" aria-controls="p-floor" aria-selected="false" tabindex="-1">Floor and till</button>
+        <button role="tab" id="t-kitchen" aria-controls="p-kitchen" aria-selected="false" tabindex="-1">Kitchen and bar</button>
+        <button role="tab" id="t-bill" aria-controls="p-bill" aria-selected="false" tabindex="-1">Bills and GST</button>
+        <button role="tab" id="t-stock" aria-controls="p-stock" aria-selected="false" tabindex="-1">Stock and margins</button>
+        <button role="tab" id="t-audit" aria-controls="p-audit" aria-selected="false" tabindex="-1">Audit and control</button>
+      </div>
+
+      <div class="tour-panel" role="tabpanel" id="p-owner" aria-labelledby="t-owner">
+        <figure class="shot"><div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>Dashboard</span></div><img src="assets/img/dashboard-dark.webp" width="1600" height="1000" alt="The owner's dashboard in the dark theme: today's figures against yesterday and last week" loading="lazy" decoding="async"></figure>
+        <div class="tour-copy">
+          <h4>What the owner opens first</h4>
+          <p>Net receipts, covers, spend per head and gross profit against yesterday and the same day last week, then sales by hour and how guests paid. Every chart is HTML and SVG drawn from my own geometry code, with no chart library and nothing fetched from the internet.</p>
+          <p class="note">Revenue is four numbers, not one: menu value, net of tax, billed and kept. Each tile says which it is, and tax is never counted as revenue.</p>
+        </div>
+      </div>
+
+      <div class="tour-panel" role="tabpanel" id="p-floor" aria-labelledby="t-floor" hidden>
+        <figure class="shot"><div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>Tables</span></div><img src="assets/img/floor-list.webp" width="1600" height="1000" alt="The floor as a list: every table with its stage, its waiter, its amount and chips for each kitchen station" loading="lazy" decoding="async"></figure>
+        <div class="tour-copy">
+          <h4>Seven stages a table lives through</h4>
+          <p>Free, seated, ordered, being made, ready, eating and bill out, with a chip for each kitchen station still owing the table food. The floor refreshes every five seconds without keeping an idle till awake.</p>
+          <p class="note">Order lines attach to seats, not tables, so splitting a bill by seat is a lookup rather than arithmetic at the counter.</p>
+          <button class="more" type="button" data-zoom="assets/img/order.webp" data-alt="Ordering for table T7: the menu by section and the ticket by seat">See the order screen</button>
+        </div>
+      </div>
+
+      <div class="tour-panel" role="tabpanel" id="p-kitchen" aria-labelledby="t-kitchen" hidden>
+        <figure class="shot"><div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>Hot Kitchen</span></div><img src="assets/img/kitchen.webp" width="1600" height="900" alt="The kitchen display: tickets per station, oldest first, coloured by how late they are" loading="lazy" decoding="async"></figure>
+        <div class="tour-copy">
+          <h4>Tickets that tell the floor when food is ready</h4>
+          <p>Each station sees its own tickets, oldest first. A card turns amber at the station's target time and red at half again, and dishes are marked ready one at a time, so the waiter's floor knows within five seconds.</p>
+          <p class="note">Bar dockets and kitchen dockets are numbered by their bench, and a voided dish stays on the card, struck through, so nobody cooks it.</p>
+          <button class="more" type="button" data-zoom="assets/img/kitchen-signin.webp" data-alt="Opening the kitchen screen: staff faces, then a PIN">See the kitchen sign-in</button>
+        </div>
+      </div>
+
+      <div class="tour-panel" role="tabpanel" id="p-bill" aria-labelledby="t-bill" hidden>
+        <figure class="shot"><div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>Bill</span></div><img src="assets/img/bill.webp" width="1600" height="1000" alt="A GST tax invoice on screen with the cash keypad beside it" loading="lazy" decoding="async"></figure>
+        <div class="tour-copy">
+          <h4>A tax invoice whose column adds up</h4>
+          <p>CGST and SGST on food and state VAT on liquor on one bill, a service charge the guest may decline, round-off, the amount in words and a UPI code for the exact balance. One receipt model renders to the screen, thermal paper (ESC/POS), a PDF and WhatsApp, so the four cannot disagree.</p>
+          <p class="note">Reports ▸ Tax files from the stored tax lines and checks them against every bill's total to the paisa before anyone files.</p>
+          <button class="more" type="button" data-zoom="assets/img/tax.webp" data-alt="The GST summary: tax by component and rate, reconciled to the bills">See the GST summary</button>
+        </div>
+      </div>
+
+      <div class="tour-panel" role="tabpanel" id="p-stock" aria-labelledby="t-stock" hidden>
+        <figure class="shot"><div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>Margins</span></div><img src="assets/img/margins.webp" width="1600" height="1000" alt="The margins report: gross profit, what carries the business and where stock went" loading="lazy" decoding="async"></figure>
+        <div class="tour-copy">
+          <h4>Recipes that move the shelves</h4>
+          <p>Selling a mojito takes rum, mint, lime and sugar off the shelf. Stock is a ledger of signed movements with moving-average cost and first-in, first-out expiry, and Margins measures gross profit only against the share of sales it can actually cost.</p>
+          <p class="note">A dish with no recipe has an unknown cost, never a zero one, so it can never show up at a flattering 100% margin.</p>
+          <button class="more" type="button" data-zoom="assets/img/stock.webp" data-alt="Stock: what is on the shelves, what is worth what, and what to use first">See the stock screen</button>
+        </div>
+      </div>
+
+      <div class="tour-panel" role="tabpanel" id="p-audit" aria-labelledby="t-audit" hidden>
+        <figure class="shot"><div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>Order story</span></div><img src="assets/img/order-story.webp" width="1600" height="1000" alt="One order's whole story: opened, sent, started, ready, voided with who approved it, paid" loading="lazy" decoding="async"></figure>
+        <div class="tour-copy">
+          <h4>Nothing changes without a trace</h4>
+          <p>Voids, discounts, refunds and refused attempts go on an append-only audit trail. A manager approves from their own screen, one order's page tells its whole story, and the Daily audit adds up the day for the owner.</p>
+          <p class="note">Permissions are business rules such as "void after the kitchen started" or "discount up to 15%", not table rights, and a refused attempt is always recorded, even when everything else rolls back.</p>
+          <button class="more" type="button" data-zoom="assets/img/approval.webp" data-alt="A manager's approval, asked on their own screen">See an approval</button>
+        </div>
+      </div>
+    </div>
+    <p class="disclaimer">Screens show Trilaya's demo restaurant; names and figures are illustrative. The code is private, and I'm glad to walk through it on a call.</p>
+
+    <div class="section-head inside-head reveal">
+      <h3 class="sub-title">The data engineering inside a point of sale</h3>
+      <p>A restaurant's till is a small, busy OLTP system whose numbers end up on tax returns. These are the parts I'm proudest of.</p>
+    </div>
+    <div class="cards">
+      <article class="card glass spot reveal" style="--d:0">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/><path d="M19 5 5 19"/></svg>
+        <h4>Two tax regimes on one bill</h4>
+        <p>An Indian bar bill carries GST on food and state VAT on liquor at once. I wrote a pure-Python tax engine, with no database inside it, where net plus tax equals gross exactly, tested across about 16,000 amount and rate combinations.</p>
+        <span class="tag">~16,000 cases exact</span>
+      </article>
+      <article class="card glass spot reveal" style="--d:1">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/></svg>
+        <h4>Bills as documents, not views</h4>
+        <p>A bill snapshots every price, option and tax line when issued, so a reprint months later is the same paper. Numbers come from a locked counter, never MAX + 1, and meet GST Rule 46: 16 characters, one series per financial year.</p>
+        <span class="tag">GST Rule 46</span>
+      </article>
+      <article class="card glass spot reveal" style="--d:2">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+        <h4>A stock ledger, not a counter</h4>
+        <p>Every change is a signed movement and each balance is their running sum, so it can always be rebuilt. Bought items carry a moving weighted-average cost, batches roll up with cycles refused, and expiry runs first in, first out.</p>
+        <span class="tag">Rebuildable balances</span>
+      </article>
+      <article class="card glass spot reveal" style="--d:0">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+        <h4>Reports that reconcile</h4>
+        <p>38 end-to-end customer journeys each finish with one check that every figure agrees with every other, from order lines to bills, tax lines, payments, reports and the dashboard. It caught a ₹2,926 gap between two reports and the three defects behind it.</p>
+        <span class="tag">38 journeys</span>
+      </article>
+      <article class="card glass spot reveal" style="--d:1">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
+        <h4>No lost orders under load</h4>
+        <p>A load simulator I wrote put 1,000 orders a minute through eight tills, and SQLite lost 17 to lock contention. A fair write queue over WAL and IMMEDIATE transactions took that to zero and throughput from 505 to 602 orders a minute.</p>
+        <span class="tag">17 → 0 lost</span>
+      </article>
+      <article class="card glass spot reveal" style="--d:2">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>
+        <h4>Backups a restaurant can trust</h4>
+        <p>Online snapshots with VACUUM INTO, copies checked by SHA-256, retention by hour, day and month, and an optional copy to Google Drive in resumable, MD5-checked pieces. A restore never issues a bill number twice.</p>
+        <span class="tag">SHA-256 verified</span>
+      </article>
+    </div>
+
+    <div class="ai">
+      <div class="ai-text reveal">
+        <h3 class="sub-title">Built with an AI agent, checked like production</h3>
+        <p>I used Claude Code as my pair programmer on 298 of the 325 commits. I owned the product decisions, the architecture, the data model and the review; the agent wrote much of the code, and nothing was merged without proof that it worked.</p>
+        <ol class="steps">
+          <li><b>Specify</b><span>A living design log of 124,000 words and nine architecture decision records, so every session starts from the same decisions.</span></li>
+          <li><b>Build</b><span>Small changes on branches, merged through pull requests.</span></li>
+          <li><b>Prove</b><span>4,865 tests; each new guard broken on purpose to watch its test fail; browser walks in Edge, Firefox and WebKit; axe accessibility checks; mypy and ruff.</span></li>
+          <li><b>Audit</b><span>A release audit logged 63 issues and 61 were fixed, each with the commit and the test that holds it.</span></li>
+        </ol>
+      </div>
+      <div class="terminal glass reveal" style="--d:1" data-pause>
+        <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>trilaya: bash</span></div>
+        <pre class="term" aria-label="Commands run in Trilaya's repository and what they print"><span class="ln cmd">git log --oneline | wc -l</span><span class="ln out">325</span><span class="ln cmd">git log | grep -c "Co-Authored-By: Claude"</span><span class="ln out">298</span><span class="ln cmd">pytest -q</span><span class="ln out ok">4865 passed</span><span class="ln cmd">ls docs/adr | wc -l</span><span class="ln out">9</span><span class="ln cmd">wc -w CLAUDE.md</span><span class="ln out">124444 CLAUDE.md</span></pre>
+      </div>
+    </div>
+
+    <div class="stack reveal">
+      <p class="stack-label">Stack</p>
+      <ul class="chips">
+        <li>Python 3.13</li><li>Django 5.2 LTS</li><li>Django REST Framework</li><li>SQLite in WAL mode</li><li>HTMX</li><li>Alpine.js</li><li>ReportLab</li><li>Pillow</li><li>ESC/POS printing</li><li>WhatsApp Cloud API</li><li>Google Drive API</li><li>pytest</li><li>Playwright</li><li>mypy</li><li>ruff</li><li>GitHub Actions</li><li>Claude Code</li>
+      </ul>
+    </div>
+
+    <div class="brochure" aria-labelledby="brochure-title">
+      <div class="brochure-head reveal">
+        <div>
+          <h3 class="sub-title" id="brochure-title">The sales brochure, generated from the product</h3>
+          <p>Trilaya's 15-page brochure comes out of a pipeline I wrote: it stages eight weeks of synthetic trade through the product's own services, photographs every screen with Playwright and typesets the pages, then flattens them so a page opens in about 50 ms on a phone.</p>
+        </div>
+        <div class="pager">
+          <button class="round" type="button" id="prev" aria-label="Previous page">‹</button>
+          <span id="count" aria-live="polite">15 pages</span>
+          <button class="round" type="button" id="next" aria-label="Next page">›</button>
+          <a class="btn btn-glow small pdf-link" href="assets/Trilaya-brochure.pdf" target="_blank" rel="noopener">Open the PDF</a>
+        </div>
+      </div>
+      <div class="pages" id="pages" tabindex="0" aria-label="Brochure pages">
+        <figure><img src="assets/brochure/page-01.webp" width="1100" height="1555" alt="Brochure page 1: the cover" loading="lazy" decoding="async"></figure>
+        <figure><img src="assets/brochure/page-02.webp" width="1100" height="1555" alt="Brochure page 2: why Trilaya, and everything it includes" loading="lazy" decoding="async"></figure>
+        <figure><img src="assets/brochure/page-03.webp" width="1100" height="1555" alt="Brochure page 3: the owner's dashboard" loading="lazy" decoding="async"></figure>
+        <figure><img src="assets/brochure/page-04.webp" width="1100" height="1555" alt="Brochure page 4: signing in at the till in three steps" loading="lazy" decoding="async"></figure>
+        <figure><img src="assets/brochure/page-05.webp" width="1100" height="1555" alt="Brochure page 5: the kitchen and the bar signing in" loading="lazy" decoding="async"></figure>
+        <figure><img src="assets/brochure/page-06.webp" width="1100" height="1555" alt="Brochure page 6: the floor plan and bookings" loading="lazy" decoding="async"></figure>
+        <figure><img src="assets/brochure/page-07.webp" width="1100" height="1555" alt="Brochure page 7: the floor as a list, with the seven stages of a table" loading="lazy" decoding="async"></figure>
+        <figure><img src="assets/brochure/page-08.webp" width="1100" height="1555" alt="Brochure page 8: the till" loading="lazy" decoding="async"></figure>
+        <figure><img src="assets/brochure/page-09.webp" width="1100" height="1555" alt="Brochure page 9: kitchen and bar screens" loading="lazy" decoding="async"></figure>
+        <figure><img src="assets/brochure/page-10.webp" width="1100" height="1555" alt="Brochure page 10: GST bills, payments and WhatsApp" loading="lazy" decoding="async"></figure>
+        <figure><img src="assets/brochure/page-11.webp" width="1100" height="1555" alt="Brochure page 11: stock and recipes" loading="lazy" decoding="async"></figure>
+        <figure><img src="assets/brochure/page-12.webp" width="1100" height="1555" alt="Brochure page 12: control and anti-theft" loading="lazy" decoding="async"></figure>
+        <figure><img src="assets/brochure/page-13.webp" width="1100" height="1555" alt="Brochure page 13: reports and outlets" loading="lazy" decoding="async"></figure>
+        <figure><img src="assets/brochure/page-14.webp" width="1100" height="1555" alt="Brochure page 14: setup and what a venue needs" loading="lazy" decoding="async"></figure>
+        <figure><img src="assets/brochure/page-15.webp" width="1100" height="1555" alt="Brochure page 15: book a free demo" loading="lazy" decoding="async"></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="skills" aria-labelledby="skills-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2 id="skills-title">Skills</h2>
+      <p>From the source API to the dashboard, and the tests in between.</p>
+    </div>
+    <dl class="skills">
+      <div class="glass reveal"><dt>Data platforms</dt><dd><ul class="chips"><li>Snowflake</li><li>dbt Core, Cloud and Projects on Snowflake</li><li>AWS Glue, S3, Lambda, Athena, Redshift, RDS</li><li>Azure Synapse, ADLS Gen2, Data Factory</li><li>BigQuery</li><li>PostgreSQL</li><li>SQLite</li></ul></dd></div>
+      <div class="glass reveal" style="--d:1"><dt>Languages</dt><dd><ul class="chips"><li>Python</li><li>SQL</li><li>PySpark and Spark SQL</li><li>T-SQL</li><li>Snowflake Scripting</li><li>Jinja</li></ul></dd></div>
+      <div class="glass reveal" style="--d:2"><dt>Engineering</dt><dd><ul class="chips"><li>ELT and ETL</li><li>Data modelling, star and OLTP</li><li>Incremental loads and CDC</li><li>Data quality and reconciliation</li><li>Django and DRF</li><li>pytest and Playwright</li><li>CI/CD</li><li>CloudFormation</li></ul></dd></div>
+      <div class="glass reveal"><dt>Sources</dt><dd><ul class="chips"><li>Shopify GraphQL Bulk Operations</li><li>NetSuite SuiteAnalytics (JDBC)</li><li>REST APIs and webhooks</li><li>OAuth 2.0 and Okta</li><li>SFTP and SharePoint</li></ul></dd></div>
+      <div class="glass reveal" style="--d:1"><dt>BI</dt><dd><ul class="chips"><li>Tableau</li><li>Power BI</li><li>QuickSight</li><li>Looker Studio</li></ul></dd></div>
+      <div class="glass reveal" style="--d:2"><dt>AI</dt><dd><ul class="chips"><li>Claude Code and agentic coding</li><li>LLMs and RAG</li><li>Amazon Q</li><li>NLP</li></ul></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="edu-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2 id="edu-title">Education, certifications and projects</h2>
+    </div>
+    <div class="triple">
+      <div class="panel glass spot reveal">
+        <h3>Education</h3>
+        <ul class="plain">
+          <li><b>MS, Machine Learning</b><span>Liverpool John Moores University, 2025–2026</span></li>
+          <li><b>PG Diploma, Data Engineering</b><span>IIIT Bangalore, 2024–2025, CGPA 3.82 of 4</span></li>
+          <li><b>B.Tech, Electronics and Communication</b><span>JIIT Noida, 2015–2019</span></li>
+        </ul>
+      </div>
+      <div class="panel glass spot reveal" style="--d:1">
+        <h3>Certifications</h3>
+        <ul class="plain">
+          <li><b>AWS Partner Accreditation (Technical)</b><span>February 2025</span></li>
+          <li><b>AWS Partner Sales Accreditation (Business)</b><span>February 2025</span></li>
+        </ul>
+      </div>
+      <div class="panel glass spot reveal" style="--d:2">
+        <h3>Projects on GitHub</h3>
+        <ul class="plain">
+          <li><a href="https://github.com/ayushdas97/lead_scoring_case_study" rel="noopener"><b>Lead scoring model</b></a><span>Logistic regression on 30+ engineered features, 80%+ test accuracy</span></li>
+          <li><a href="https://github.com/ayushdas97/sql-rsvp-movies" rel="noopener"><b>SQL analytics on IMDb data</b></a><span>Window functions and CTEs across 7,000+ titles</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="section contact" id="contact">
+  <div class="wrap">
+    <div class="contact-card reveal">
+      <div class="contact-copy">
+        <h2>Let's talk</h2>
+        <p>I'm glad to walk you through a pipeline, a reconciliation or Trilaya's code and design on a call.</p>
+      </div>
+      <div class="contact-list">
+        <p class="reach"><span id="email">kumar.ayushdas@gmail.com</span><button class="btn btn-glow small" type="button" id="copy">Copy email</button><a class="btn btn-ghost small" href="mailto:kumar.ayushdas@gmail.com">Write an email</a></p>
+        <p class="reach"><span>+91 99538 38020</span><a class="btn btn-glow small" href="tel:+919953838020">Call</a><a class="btn btn-ghost small" href="https://wa.me/919953838020" rel="noopener">WhatsApp</a></p>
+        <p class="links"><a href="https://www.linkedin.com/in/ayush-das-dev" rel="noopener">linkedin.com/in/ayush-das-dev</a><a href="https://github.com/ayushdas97" rel="noopener">github.com/ayushdas97</a><a class="pdf-link" href="assets/Ayush-Das-Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a></p>
+      </div>
+    </div>
+    <p class="copyright">© 2026 Ayush Das. Plain HTML, CSS and JavaScript, no trackers.</p>
+  </div>
+</footer>
+
+<dialog id="zoom" aria-label="Screenshot">
+  <form method="dialog"><button class="round close" aria-label="Close">×</button></form>
+  <img id="zoom-img" alt="">
+  <p id="zoom-cap"></p>
+</dialog>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>
