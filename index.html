@@ -143,7 +143,7 @@
             </div>
             <p class="job-when">Feb 2025 – present, remote</p>
           </header>
-          <p class="job-context">For a US fashion e-commerce brand: replacing Fivetran and dbt Cloud on Snowflake, projected to cut the monthly tooling bill by about 80%.</p>
+          <p class="job-context">Production ELT/ETL pipelines and cloud data platforms for global clients in e-commerce, healthcare, retail and fintech.</p>
           <ul class="chips job-stack" aria-label="Stack">
             <li>Snowflake</li><li>dbt</li><li>AWS Glue</li><li>PySpark</li><li>Python</li><li>SQL</li>
           </ul>
@@ -151,43 +151,58 @@
 
         <div class="bento">
           <article class="tile glass spot reveal" style="--d:0">
-            <p class="big"><span data-count="100" data-suffix="M+">100M+</span></p>
-            <h4>Rows into Snowflake</h4>
-            <p>A Shopify → S3 → Snowflake ELT pipeline on AWS Glue with GraphQL Bulk Operations: 11 years and 14 tables backfilled, loading twice a day in Fivetran's exact schema so the dbt models run unchanged.</p>
+            <p class="big"><span data-count="80" data-suffix="%">80%</span><small> projected</small></p>
+            <h4>Lower tooling cost</h4>
+            <p>Moving pipelines off managed ELT tools to in-house builds on Snowflake and dbt.</p>
           </article>
           <article class="tile glass spot reveal" style="--d:1">
-            <p class="big"><span data-count="536" data-suffix="M">536M</span></p>
-            <h4>Rows reconciled</h4>
-            <p>A Python parallel-run framework comparing 9 dbt models between the legacy and new builds, with every difference in 5 Tableau reports traced to its root cause before cutover.</p>
+            <p class="big"><span data-count="100" data-suffix="M+">100M+</span></p>
+            <h4>Rows ingested</h4>
+            <p>From e-commerce and ERP systems through APIs, webhooks and JDBC, with 10+ years of history backfilled.</p>
           </article>
           <article class="tile glass spot reveal" style="--d:2">
-            <p class="big"><span data-count="20858">20,858</span><small> / 20,858</small></p>
-            <h4>Deletes matched</h4>
-            <p>Delete capture for incremental loads through weekly ID sweeps and NetSuite's transaction audit log, matching Fivetran on every deleted transaction.</p>
+            <p class="big"><span data-count="500" data-suffix="M+">500M+</span></p>
+            <h4>Rows reconciled</h4>
+            <p>Automated parallel-run checks before every cutover, each difference traced to its root cause.</p>
           </article>
           <article class="tile glass spot reveal" style="--d:0">
-            <p class="big"><span data-count="3.5" data-decimals="1" data-prefix="$" data-suffix="M">$3.5M</span></p>
-            <h4>Mis-credited sales caught</h4>
-            <p>A SKU-matching bug that credited $3.5M of sales to a test product, found and fixed while moving a 93-model dbt project to dbt Projects on Snowflake.</p>
+            <p class="big"><span data-count="3" data-prefix="$" data-suffix="M+">$3M+</span></p>
+            <h4>Sales misattribution fixed</h4>
+            <p>A matching bug that credited sales to the wrong product, caught while migrating a 90+ model dbt project.</p>
           </article>
           <article class="tile glass spot reveal" style="--d:1">
-            <p class="big"><span data-count="100" data-suffix="%">100%</span></p>
-            <h4>Match on 76K events</h4>
-            <p>A webhook-driven returns feed (API Gateway → Lambda → S3 → Snowflake Task) matching Fivetran exactly, with a gap-free 5M-event history backfill.</p>
+            <p class="big"><span data-count="20" data-suffix="K+">20K+</span></p>
+            <h4>Deletes matched, zero misses</h4>
+            <p>Delete capture for incremental loads, checked record by record.</p>
           </article>
           <article class="tile glass spot reveal" style="--d:2">
-            <p class="big">8 → <span data-count="1" data-from="8">1</span></p>
+            <p class="big"><span data-count="100" data-suffix="%">100%</span></p>
+            <h4>Match on 75K+ events</h4>
+            <p>A webhook-driven feed validated event by event against the system it replaced.</p>
+          </article>
+          <article class="tile glass spot reveal" style="--d:0">
+            <p class="big">17 &rarr; <span data-count="1" data-from="17">1</span></p>
             <h4>Jobs consolidated</h4>
-            <p>Eight Glue jobs and nine scheduled Snowflake tasks folded into one parameterised Glue job, plus a weekly QC job of 46 checks on counts, keys and referential integrity.</p>
+            <p>Scheduled jobs folded into one parameterised job, plus 40+ automated data quality checks.</p>
+          </article>
+          <article class="tile glass spot reveal" style="--d:1">
+            <p class="big">30&ndash;40%</p>
+            <h4>Lower data latency</h4>
+            <p>Multi-cloud medallion pipelines on AWS Glue, Azure Synapse and BigQuery for 5+ enterprise clients.</p>
+          </article>
+          <article class="tile glass spot reveal" style="--d:2">
+            <p class="big">&lt;24h</p>
+            <h4>Client onboarding</h4>
+            <p>Down from weeks, with a plug-and-play GA4 analytics product provisioned by CloudFormation.</p>
           </article>
         </div>
 
         <article class="glass reveal role-more">
-          <h4>Other client engagements at NeenOpal</h4>
+          <h4>Also at NeenOpal</h4>
           <ul class="ticks">
-            <li>Multi-cloud medallion pipelines on AWS Glue, Azure Synapse and BigQuery for 5+ enterprise clients, cutting data latency 30–40%.</li>
-            <li>Core developer of a GA4 plug-and-play analytics product (GA4 → BigQuery → Glue → PostgreSQL), provisioned per client with CloudFormation: onboarding from weeks to under 24 hours.</li>
-            <li>Pricing-guidance automation for a Fortune 500 healthcare client in PySpark, speeding pricing decisions 15–20%; an NLP transaction-categorisation model for a fintech client; an Amazon Q generative-AI proof of concept for a leading retailer.</li>
+            <li>Pricing analytics for a Fortune 500 healthcare client in PySpark, speeding pricing decisions <b class="hl">15&ndash;20%</b>.</li>
+            <li>An NLP transaction-categorisation model for a fintech client.</li>
+            <li>An Amazon Q generative-AI proof of concept for a leading retailer.</li>
           </ul>
         </article>
       </li>
@@ -206,7 +221,10 @@
           </ul>
           <ul class="ticks job-ticks">
             <li><b class="hl">45% faster</b> processing from T-SQL stored procedures and Spark jobs tuned through query plans, partition pruning and predicate pushdown.</li>
-            <li>ETL with Azure Synapse Pipelines and PySpark from SFTP, SharePoint and REST APIs into an ADLS Gen2 lake, with automated schema validation, plus Power BI dashboards for operational KPIs.</li>
+            <li>End-to-end ETL with Azure Synapse Pipelines and PySpark from SFTP, SharePoint and REST APIs into an ADLS Gen2 lake, with automated schema validation and error handling.</li>
+            <li>Spark SQL data-migration workflows that turned unstructured and semi-structured data into analytics-ready datasets.</li>
+            <li>Power BI dashboards (DAX, Power Query) for operational KPIs and client-level performance monitoring.</li>
+            <li>Agile delivery in Scrum with JIRA: sprint planning, daily stand-ups and cross-functional teams.</li>
           </ul>
         </article>
       </li>

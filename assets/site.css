@@ -155,7 +155,7 @@ html:not(.js) .stamp { opacity: .95; }
 
 /* Sections, glass and the light that follows the pointer */
 .section { position: relative; padding: clamp(80px, 9vw, 132px) var(--gutter); content-visibility: auto; contain-intrinsic-size: auto 1100px; }
-#experience { contain-intrinsic-size: auto 1700px; }
+#experience { contain-intrinsic-size: auto 2000px; }
 #trilaya { contain-intrinsic-size: auto 5600px; }
 .wrap { max-width: 1240px; margin: 0 auto; }
 .section-head { display: grid; gap: 10px; margin-bottom: 36px; }
@@ -192,6 +192,7 @@ html:not(.js) .stamp { opacity: .95; }
 .ticks { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
 .ticks li { position: relative; padding-left: 26px; font-size: 15.5px; }
 .ticks li::before { content: ""; position: absolute; left: 0; top: .5em; width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle, var(--cyan) 32%, rgb(46 230 255 / 14%) 36%); box-shadow: 0 0 12px rgb(46 230 255 / 45%); }
+.ticks .hl { white-space: nowrap; }
 .hl { color: transparent; background: var(--grad); -webkit-background-clip: text; background-clip: text; }
 
 /* Trilaya, under its own warm light */
