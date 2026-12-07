@@ -88,8 +88,9 @@ html.scrolled .nav { background: rgb(8 12 22 / 84%); border-color: var(--line); 
 .round:hover:not(:disabled) { border-color: rgb(46 230 255 / 60%); box-shadow: 0 0 18px -6px rgb(46 230 255 / 80%); }
 .round:disabled { opacity: .35; cursor: default; }
 
-/* The hero */
-.hero { position: relative; padding: clamp(16px, 3vw, 40px) var(--gutter) 0; }
+/* The hero. Nothing in it may make the page wider than the screen: the stamp's entrance starts at
+   1.9x, and on a phone it waits there, unseen, until the receipt is scrolled to. */
+.hero { position: relative; padding: clamp(16px, 3vw, 40px) var(--gutter) 0; overflow-x: clip; }
 .hero-inner { position: relative; isolation: isolate; max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(32px, 5vw, 84px); align-items: center; min-height: min(76vh, 760px); }
 #flow { position: absolute; display: none; z-index: -1; pointer-events: none; }
 .chip { display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: rgb(255 255 255 / 3%); color: var(--text); font-size: 14px; }
@@ -352,7 +353,7 @@ html.js .reveal.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   html.js .reveal { opacity: 1; transform: none; transition: none; }
-  .aurora, .float, .phone, .name, .caret, .track, .scan, .btn-glow, .contact-card, .tour-panel, .term::after { animation: none !important; }
+  .aurora, .float, .stamp, .phone, .name, .caret, .track, .scan, .btn-glow, .contact-card, .tour-panel, .term::after { animation: none !important; }
   .stamp { opacity: .95; }
   .stage, .devices:hover .stage { transform: none; }
   .marquee { -webkit-mask-image: none; mask-image: none; }
