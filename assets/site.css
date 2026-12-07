@@ -147,9 +147,12 @@ html:not(.js) .stamp { opacity: .95; }
 
 /* Tools, scrolling past */
 .marquee { display: flex; overflow: hidden; margin: clamp(44px, 6vw, 76px) calc(-1 * var(--gutter)) 0; padding: 18px 0; border-block: 1px solid var(--line); -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
-.track { display: flex; flex: none; align-items: center; gap: 42px; margin: 0; padding: 0 42px 0 0; list-style: none; animation: marquee 46s linear infinite; }
-.track li { display: flex; align-items: center; gap: 42px; color: var(--muted); font: 600 17px/1 var(--display); white-space: nowrap; }
-.track li::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--grad); box-shadow: 0 0 10px rgb(79 140 255 / 80%); }
+.track { display: flex; flex: none; align-items: center; gap: 44px; margin: 0; padding: 0 44px 0 0; list-style: none; animation: marquee 42s linear infinite; }
+.track li { display: flex; align-items: center; gap: 10px; color: var(--muted); font: 600 17px/1 var(--display); white-space: nowrap; transition: color .2s; }
+.track li:hover { color: var(--ink); }
+/* Each tool's logo, drawn in the text's own colour from one hidden sprite */
+.ti { flex: none; width: 20px; height: 20px; fill: currentColor; }
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 .marquee:hover .track { animation-play-state: paused; }
 @keyframes marquee { to { transform: translateX(-100%); } }
 
@@ -387,7 +390,7 @@ html.js .reveal.in { opacity: 1; transform: none; }
   .stamp { opacity: .95; }
   .stage, .devices:hover .stage { transform: none; }
   .marquee { -webkit-mask-image: none; mask-image: none; }
-  .track { flex-wrap: wrap; justify-content: center; row-gap: 12px; padding: 0 16px; }
+  .track { flex: 1; min-width: 0; flex-wrap: wrap; justify-content: center; gap: 16px 34px; padding: 0 16px; }
   .track[aria-hidden] { display: none; }
   .btn:hover, .shot:hover, .pages figure:hover { transform: none; }
 }
