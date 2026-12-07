@@ -6,21 +6,45 @@
   const fine = matchMedia("(hover: hover) and (pointer: fine)");
   root.classList.add("ready");
 
-  /* The progress line along the top, and glass on the nav once the page moves. */
-  const bar = $(".progress span");
-  let scrollQueued = false;
-  const onScroll = () => {
-    if (scrollQueued) return;
-    scrollQueued = true;
-    requestAnimationFrame(() => {
-      const max = root.scrollHeight - innerHeight;
+  /* Work that can wait: done when the page is quiet, or within a second and a half at most. */
+  const idle = window.requestIdleCallback
+    ? (fn) => requestIdleCallback(fn, { timeout: 1500 })
+    : (fn) => setTimeout(fn, 200);
+
+  /* The progress line along the top. Where the browser can tie an animation to the scroll, it draws the line
+     itself (site.css) and no script runs as the page moves; elsewhere a light handler draws it, measuring the
+     page only when its size changes, never while it scrolls. */
+  if (!(window.CSS && CSS.supports && CSS.supports("animation-timeline: scroll()"))) {
+    const bar = $(".progress span");
+    let max = 1;
+    let queued = false;
+    const measure = () => { max = root.scrollHeight - innerHeight; };
+    const draw = () => {
+      queued = false;
       bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
-      root.classList.toggle("scrolled", scrollY > 12);
-      scrollQueued = false;
-    });
-  };
-  addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+    };
+    measure();
+    if ("ResizeObserver" in window) new ResizeObserver(measure).observe(document.body);
+    addEventListener("resize", measure);
+    addEventListener("scroll", () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(draw);
+      }
+    }, { passive: true });
+    draw();
+  }
+
+  /* The nav turns into a bar once the page moves: a marker at the very top says when it has gone. */
+  const marker = document.createElement("span");
+  marker.setAttribute("aria-hidden", "true");
+  marker.style.cssText = "position:absolute;left:0;top:0;width:1px;height:13px;pointer-events:none";
+  document.body.prepend(marker);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => root.classList.toggle("scrolled", !entry.isIntersecting)).observe(marker);
+  } else {
+    root.classList.add("scrolled");
+  }
 
   /* Whether the hero is on screen; what moves there stops when it is not. */
   const heroWatchers = [];
@@ -40,8 +64,28 @@
     $$("[data-pause]").forEach((el) => pause.observe(el));
   }
 
-  /* Numbers count to their value as they arrive: 17 counts down to 0, 20,858 climbs to match. */
+  /* Numbers count to their value as they arrive: 17 counts down to 0, 20,858 climbs to match. Every counting
+     number shares one clock, 30 ticks a second, so many arriving together cost one redraw a tick, not one each. */
   const counted = new WeakSet();
+  const counting = new Set();
+  let clock = 0;
+  const comma = (v) => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  const tick = () => {
+    const now = performance.now();
+    for (const c of counting) {
+      const k = Math.min(1, (now - c.start) / 1200);
+      if (k < 1) {
+        c.el.textContent = c.show(c.from + (c.to - c.from) * (1 - Math.pow(1 - k, 3)));
+      } else {
+        c.el.textContent = c.final;
+        counting.delete(c);
+      }
+    }
+    if (!counting.size) {
+      clearInterval(clock);
+      clock = 0;
+    }
+  };
   const count = (el) => {
     if (counted.has(el)) return;
     counted.add(el);
@@ -52,23 +96,13 @@
     const decimals = parseInt(el.dataset.decimals || "0", 10);
     const prefix = el.dataset.prefix || "";
     const suffix = el.dataset.suffix || "";
-    const show = (v) => prefix + (decimals ? v.toFixed(decimals) : Math.round(v).toLocaleString("en-US")) + suffix;
-    const duration = 1200;
-    const start = performance.now();
-    let done = false;
-    const finish = () => { done = true; el.textContent = final; };
-    const step = (now) => {
-      if (done) return;
-      const k = Math.min(1, (now - start) / duration);
-      el.textContent = show(from + (to - from) * (1 - Math.pow(1 - k, 3)));
-      if (k < 1) requestAnimationFrame(step); else finish();
-    };
+    const show = (v) => prefix + (decimals ? v.toFixed(decimals) : comma(v)) + suffix;
     el.textContent = show(from);
-    requestAnimationFrame(step);
-    setTimeout(finish, duration + 400); /* the exact text, even where frames stop */
+    counting.add({ el, final, to, from, show, start: performance.now() });
+    if (!clock) clock = setInterval(tick, 33);
   };
 
-  /* Sections come in as they scroll into view. */
+  /* Sections come in as they scroll into view, starting just before, so they are in place on arrival. */
   const reveals = $$(".reveal");
   if ("IntersectionObserver" in window && !calm.matches) {
     const watcher = new IntersectionObserver((entries) => {
@@ -78,7 +112,7 @@
         $$("[data-count]", entry.target).forEach(count);
         watcher.unobserve(entry.target);
       }
-    }, { threshold: 0, rootMargin: "0px 0px 0px 0px" });
+    }, { threshold: 0, rootMargin: "0px 0px 12% 0px" });
     reveals.forEach((el) => watcher.observe(el));
   } else {
     reveals.forEach((el) => el.classList.add("in"));
@@ -176,20 +210,35 @@
     }
   }
 
-  /* Streams of data pouring into the receipt (laptop widths only). The canvas is a strip just wide
-     enough for them; the lines and the glow are drawn once, and only the dots move, at 30 frames a second. */
+  /* Streams of data pouring into the receipt (laptop widths only). The canvas is a strip just wide enough
+     for them. The lines and their glow are drawn here, once, as a picture; the dots that run along them are
+     drawn by a worker on a thread of its own (assets/flow.js), 30 times a second, so this page's thread stays
+     free while they move. Where no worker can draw, or motion is not wanted, the streams stand still. */
   const canvas = $("#flow");
   if (canvas && canvas.getContext && holo) {
-    const ctx = canvas.getContext("2d");
     const still = document.createElement("canvas");
     const colours = ["46,230,255", "79,140,255", "167,139,250"];
     const STEPS = 160;
-    let lanes = [];
-    let dots = [];
-    let ratio = 1;
-    let running = false;
-    let last = 0;
-    let drawn = 0;
+    let worker = null;
+    let ctx = null;
+    let laid = false;
+    /* made the first time the streams are shown, so a phone never starts a worker it would not use */
+    const surface = () => {
+      if (worker || ctx) return;
+      if (!calm.matches && window.Worker && window.createImageBitmap && canvas.transferControlToOffscreen
+          && /^https?:$/.test(location.protocol)) {
+        let made = null;
+        try {
+          made = new Worker("assets/flow.js");
+          const offscreen = canvas.transferControlToOffscreen();
+          made.postMessage({ canvas: offscreen }, [offscreen]);
+          worker = made;
+        } catch {
+          if (made) made.terminate();
+        }
+      }
+      if (!worker) ctx = canvas.getContext("2d");
+    };
     const curve = (p, t) => {
       const u = 1 - t;
       const a = u * u * u;
@@ -198,11 +247,14 @@
       const d = t * t * t;
       return [a * p[0][0] + b * p[1][0] + c * p[2][0] + d * p[3][0], a * p[0][1] + b * p[1][1] + c * p[2][1] + d * p[3][1]];
     };
+    const run = (on) => {
+      if (worker) worker.postMessage({ run: on && laid && !document.hidden && !root.classList.contains("hero-off") });
+    };
     const layout = () => {
-      lanes = [];
-      dots = [];
       if (innerWidth <= 900) {
         canvas.style.display = "none";
+        laid = false;
+        run(false);
         return;
       }
       const box = canvas.parentElement.getBoundingClientRect();
@@ -215,11 +267,10 @@
       const width = Math.max(60, tx + 150 - left);
       const height = box.height - top;
       Object.assign(canvas.style, { left: `${left}px`, top: `${top}px`, width: `${width}px`, height: `${height}px`, display: "block" });
-      ratio = Math.min(2, window.devicePixelRatio || 1);
-      for (const surface of [canvas, still]) {
-        surface.width = Math.max(1, Math.round(width * ratio));
-        surface.height = Math.max(1, Math.round(height * ratio));
-      }
+      surface();
+      const ratio = Math.min(2, window.devicePixelRatio || 1);
+      still.width = Math.max(1, Math.round(width * ratio));
+      still.height = Math.max(1, Math.round(height * ratio));
       const sx0 = from - left;
       const sx1 = Math.max(sx0 + 10, tx - 34 - left);
       const ex = tx - left;
@@ -228,6 +279,7 @@
       sketch.setTransform(ratio, 0, 0, ratio, 0, 0);
       sketch.clearRect(0, 0, width, height);
       sketch.lineWidth = 1;
+      const lanes = [];
       const n = 10;
       for (let k = 0; k < n; k += 1) {
         const up = k % 2 === 0;
@@ -255,59 +307,23 @@
       glow.addColorStop(1, "rgba(46,230,255,0)");
       sketch.fillStyle = glow;
       sketch.fillRect(ex - 130, ty - 130, 260, 260);
-      for (const lane of lanes) {
-        for (let j = 0; j < 4; j += 1) dots.push({ lane, t: Math.random(), v: 0.12 + Math.random() * 0.12 });
+      laid = true;
+      if (worker) {
+        createImageBitmap(still).then((picture) => {
+          worker.postMessage({ picture, ratio, lanes }, [picture]);
+          run(true);
+        });
+      } else {
+        canvas.width = still.width;
+        canvas.height = still.height;
+        ctx.drawImage(still, 0, 0);
       }
     };
-    const paint = () => {
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.drawImage(still, 0, 0);
-      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      for (const dot of dots) {
-        ctx.fillStyle = `rgb(${dot.lane.colour})`;
-        for (let k = 0; k < 4; k += 1) {
-          const t = dot.t - k * 0.016;
-          if (t < 0) break;
-          const [x, y] = dot.lane.points[Math.round(t * STEPS)];
-          ctx.globalAlpha = (0.95 - k * 0.22) * Math.min(1, t * 5);
-          ctx.beginPath();
-          ctx.arc(x, y, 2.3 - k * 0.45, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-      ctx.globalAlpha = 1;
-    };
-    const frame = (now) => {
-      if (!running) return;
-      requestAnimationFrame(frame);
-      if (now - drawn < 33) return;
-      const dt = Math.min(0.1, (now - last) / 1000);
-      last = now;
-      drawn = now;
-      for (const dot of dots) {
-        dot.t += dot.v * dt;
-        if (dot.t > 1) dot.t -= 1;
-      }
-      paint();
-    };
-    const start = () => {
-      if (running || calm.matches || !lanes.length || document.hidden || root.classList.contains("hero-off")) return;
-      running = true;
-      last = performance.now();
-      requestAnimationFrame(frame);
-    };
-    const stop = () => { running = false; };
-    const refresh = () => {
-      layout();
-      if (lanes.length) paint();
-      start();
-    };
-    refresh();
-    setTimeout(refresh, 900); /* once the receipt has printed and settled */
-    if ("ResizeObserver" in window) new ResizeObserver(refresh).observe(canvas.parentElement);
-    heroWatchers.push((on) => (on ? start() : stop()));
-    document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
+    if ("ResizeObserver" in window) new ResizeObserver(layout).observe(canvas.parentElement);
+    else layout();
+    setTimeout(layout, 900); /* once the receipt has printed and settled */
+    heroWatchers.push((on) => run(on));
+    document.addEventListener("visibilitychange", () => run(true));
   }
 
   /* The product tour: tabs with a highlight that slides, arrow keys, Home and End. */
@@ -341,8 +357,6 @@
       choose(tabs[(i + step + tabs.length) % tabs.length], true);
     });
   });
-  moveInk();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveInk);
   addEventListener("resize", moveInk);
 
   /* A screenshot, large. */
@@ -360,11 +374,11 @@
     shot.tabIndex = 0;
     shot.setAttribute("role", "button");
     shot.setAttribute("aria-label", `Enlarge: ${img.alt}`);
-    shot.addEventListener("click", () => open(img.currentSrc || img.src, img.alt));
+    shot.addEventListener("click", () => open(img.src, img.alt)); /* the full-size picture, not the page's smaller copy */
     shot.addEventListener("keydown", (event) => {
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
-        open(img.currentSrc || img.src, img.alt);
+        open(img.src, img.alt);
       }
     });
   }
@@ -384,6 +398,7 @@
     const typing = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       typing.disconnect();
+      term.classList.add("typing");
       let n = 0;
       const next = () => {
         if (n >= lines.length) return;
@@ -447,7 +462,6 @@
     if (event.key === "ArrowRight") { event.preventDefault(); go(page + 1); }
     if (event.key === "ArrowLeft") { event.preventDefault(); go(page - 1); }
   });
-  settle();
 
   /* Copy the email address; select it where the clipboard is refused. */
   const copy = $("#copy");
@@ -467,19 +481,60 @@
     setTimeout(() => { copy.textContent = "Copy email"; }, 2400);
   });
 
-  /* Sections far down are skipped until they come near, so the tab highlight and the pager measure again then. */
+  /* The tab highlight and the pager measure themselves a screen before they come into view (and on resize):
+     their sections are drawn after the first screen, so there is nothing to measure at load. */
   if ("IntersectionObserver" in window) {
     const remeasure = new IntersectionObserver((entries) => {
       if (entries.some((entry) => entry.isIntersecting)) {
         moveInk();
         settle();
       }
-    });
+    }, { rootMargin: "100% 0px" });
     [$(".tour"), pages].forEach((el) => el && remeasure.observe(el));
+  } else {
+    moveInk();
+    settle();
+  }
+
+  /* Sections below the first screen are left undrawn at first, so the first screen comes up quickly
+     (site.css). They are drawn one at a time in quiet moments after the page has loaded, so their real
+     heights are known before anyone jumps to them; a jump that comes sooner draws them all at once first,
+     so it lands where it should. A link straight to a section (a #address) does the same on arrival. */
+  const undrawn = $$(".section");
+  const draw = (section) => { section.style.contentVisibility = "visible"; };
+  const drawAll = () => undrawn.splice(0).forEach(draw);
+  const drawNext = () => {
+    const section = undrawn.shift();
+    if (!section) return;
+    draw(section);
+    void section.offsetHeight; /* lay it out now, inside this quiet moment */
+    if (undrawn.length) idle(drawNext);
+  };
+  if (document.readyState === "complete") idle(drawNext);
+  else addEventListener("load", () => idle(drawNext), { once: true });
+  document.addEventListener("click", (event) => {
+    if (event.target.closest && event.target.closest('a[href^="#"]')) drawAll();
+  }, true);
+  if (location.hash.length > 1) {
+    drawAll();
+    const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) {
+      const go = () => {
+        try { target.scrollIntoView({ behavior: "instant" }); } catch { target.scrollIntoView(); }
+      };
+      requestAnimationFrame(go);
+      /* and once more when the fonts are in, as text above may re-wrap - unless the visitor has moved on */
+      let moved = false;
+      addEventListener("wheel", () => { moved = true; }, { passive: true, once: true });
+      addEventListener("touchstart", () => { moved = true; }, { passive: true, once: true });
+      addEventListener("keydown", () => { moved = true; }, { once: true });
+      const again = () => { if (!moved) go(); };
+      if (document.readyState === "complete") again(); else addEventListener("load", again, { once: true });
+    }
   }
 
   /* A PDF link shows only where the PDF is actually served. */
-  if (/^https?:$/.test(location.protocol)) {
+  if (/^https?:$/.test(location.protocol)) idle(() => {
     const asked = new Map();
     for (const link of $$(".pdf-link")) {
       const url = link.getAttribute("href");
@@ -490,5 +545,5 @@
       }
       asked.get(url).then((there) => { if (!there) link.hidden = true; });
     }
-  }
+  });
 }
