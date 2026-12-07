@@ -56,6 +56,36 @@
     }).observe(heroSection);
   }
 
+  /* His portrait joins his name in the nav the moment the big one has gone under the bar. */
+  const bigMe = $(".hero .me");
+  if (bigMe && "IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => root.classList.toggle("me-off", !entry.isIntersecting), { rootMargin: "-130px 0px 0px 0px" }).observe(bigMe);
+  }
+
+  /* The nav lights the section being read: the one crossing the middle of the screen. A section with no link of
+     its own lights the one before it; the first screen lights none. */
+  const links = $$('.nav-links a[href^="#"]');
+  if ("IntersectionObserver" in window && links.length) {
+    const owner = new Map();
+    let before = null;
+    for (const section of [heroSection, ...$$(".section")].filter(Boolean)) {
+      const link = links.find((a) => a.getAttribute("href") === `#${section.id}`);
+      if (link || section === heroSection) before = link || null;
+      owner.set(section, before);
+    }
+    let lit = null;
+    const light = (link) => {
+      if (link === lit) return;
+      if (lit) lit.removeAttribute("aria-current");
+      if (link) link.setAttribute("aria-current", "location");
+      lit = link;
+    };
+    const spy = new IntersectionObserver((entries) => {
+      for (const entry of entries) if (entry.isIntersecting) light(owner.get(entry.target));
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    owner.forEach((_, section) => spy.observe(section));
+  }
+
   /* Anything that moves stops while it is off the screen. */
   if ("IntersectionObserver" in window) {
     const pause = new IntersectionObserver((entries) => {
